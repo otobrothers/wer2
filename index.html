@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="we are two — A creative marketing agency. Strategy meets story.">
+  <title>we are two — Creative Marketing Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #000;
+      --bg: #0a0a0a;
+      --ivory: #f0ece4;
+      --ivory-mid: rgba(240, 236, 228, 0.6);
+      --ivory-low: rgba(240, 236, 228, 0.25);
+      --silver: #a8b0b8;
+      --silver-bright: #c0c8d0;
+      --silver-dim: rgba(168, 176, 184, 0.4);
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.06);
+      --font-display: 'Cinzel', serif;
+      --font-body: 'Outfit', sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background: var(--bg); color: var(--ivory); font-family: var(--font-body); overflow-x: hidden; }
+
+    ::selection { background: var(--silver); color: var(--black); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--silver-dim); border-radius: 3px; }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--black);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.6s var(--ease), visibility 0.6s;
+    }
+    #loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .loader-brand {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: var(--silver-bright);
+      text-transform: uppercase;
+      perspective: 600px;
+    }
+
+    .fold-letter {
+      display: inline-block;
+      transform-origin: bottom center;
+      transform: rotateX(90deg);
+      opacity: 0;
+      animation: foldIn 0.35s var(--ease) forwards;
+    }
+    .fold-letter:nth-child(1) { animation-delay: 0s; }
+    .fold-letter:nth-child(2) { animation-delay: 0.06s; }
+    .fold-letter:nth-child(3) { animation-delay: 0.12s; margin-left: 0.35em; }
+    .fold-letter:nth-child(4) { animation-delay: 0.18s; }
+
+    @keyframes foldIn {
+      0%   { transform: rotateX(90deg) translateY(20px); opacity: 0; }
+      60%  { transform: rotateX(-10deg) translateY(-2px); opacity: 1; }
+      100% { transform: rotateX(0deg) translateY(0); opacity: 1; }
+    }
+
+    /* ── BEAMS ── */
+    #beams {
+      position: fixed; inset: 0; z-index: 2;
+      pointer-events: none; mix-blend-mode: lighten;
+      display: none;
+    }
+
+    /* ── NAVIGATION ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(30px) saturate(1.3);
+      -webkit-backdrop-filter: blur(30px) saturate(1.3);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: padding 0.5s var(--ease), background 0.5s var(--ease);
+    }
+    #nav.scrolled {
+      padding: 0.7rem 3rem;
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 0.6rem; flex: 1; }
+    .nav-left { justify-content: flex-start; }
+    .nav-right { justify-content: flex-end; }
+    .nav-center { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+
+    .nav-social {
+      font-family: var(--font-body); font-size: 0.62rem; font-weight: 400;
+      letter-spacing: 0.1em; color: rgba(255,255,255,0.35);
+      text-decoration: none; transition: color 0.3s var(--ease);
+      padding: 0.3rem 0.4rem;
+    }
+    .nav-social:hover { color: var(--ivory); }
+
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo-img {
+      height: 26px; width: auto;
+      opacity: 0.92; transition: opacity 0.3s var(--ease);
+    }
+    .nav-logo:hover .nav-logo-img { opacity: 1; }
+
+    .nav-pill {
+      padding: 0.5rem 1.3rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 100px;
+      color: rgba(255,255,255,0.65);
+      font-family: var(--font-body); font-size: 0.75rem; font-weight: 400;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s var(--ease);
+    }
+    .nav-pill:hover {
+      color: var(--ivory);
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.18);
+    }
+    .nav-pill.active {
+      background: var(--silver);
+      color: var(--black);
+      border-color: var(--silver);
+    }
+
+    /* Hamburger (mobile) */
+    .nav-hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      width: 28px; height: 20px; position: relative; z-index: 1001;
+    }
+    .nav-hamburger span {
+      display: block; width: 100%; height: 1.5px;
+      background: var(--ivory); border-radius: 1px;
+      position: absolute; left: 0;
+      transition: all 0.3s var(--ease);
+    }
+    .nav-hamburger span:first-child { top: 4px; }
+    .nav-hamburger span:last-child { bottom: 4px; }
+    .nav-hamburger.active span:first-child { top: 50%; transform: translateY(-50%) rotate(45deg); }
+    .nav-hamburger.active span:last-child { bottom: auto; top: 50%; transform: translateY(-50%) rotate(-45deg); }
+
+    .nav-mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.96);
+      backdrop-filter: blur(40px);
+      flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.4s var(--ease), visibility 0.4s;
+    }
+    .nav-mobile-menu.open { opacity: 1; visibility: visible; }
+    .nav-mobile-link {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 400;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ivory); text-decoration: none;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), color 0.3s;
+    }
+    .nav-mobile-menu.open .nav-mobile-link {
+      opacity: 1; transform: translateY(0);
+    }
+    .nav-mobile-menu.open .nav-mobile-link:nth-child(1) { transition-delay: 0.05s; }
+    .nav-mobile-menu.open .nav-mobile-link:nth-child(2) { transition-delay: 0.1s; }
+    .nav-mobile-menu.open .nav-mobile-link:nth-child(3) { transition-delay: 0.15s; }
+    .nav-mobile-menu.open .nav-mobile-link:nth-child(4) { transition-delay: 0.2s; }
+    .nav-mobile-link:hover { color: var(--silver); }
+
+    /* ── SECTIONS ── */
+    .section { position: relative; }
+
+    .section-label {
+      display: block;
+      font-family: var(--font-body); font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--silver); margin-bottom: 1.5rem;
+    }
+    .section-label-dark { color: rgba(0,0,0,0.35); }
+
+    .heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 400; text-transform: uppercase;
+      line-height: 1.1; letter-spacing: 0.04em;
+      color: var(--ivory);
+    }
+    .heading-dark { color: var(--black); }
+
+    .body-text {
+      font-family: var(--font-body); font-size: 0.92rem; font-weight: 300;
+      line-height: 1.85; color: var(--ivory-mid); margin-bottom: 1rem;
+    }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 8rem 4rem; }
+    .section-centered { text-align: center; }
+
+    /* ── TEXT ANIMATION ── */
+    .text-wrap > * {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+    .text-wrap.visible > * { opacity: 1; transform: translateY(0); }
+    .text-wrap > *:nth-child(2) { transition-delay: 0.08s; }
+    .text-wrap > *:nth-child(3) { transition-delay: 0.16s; }
+    .text-wrap > *:nth-child(4) { transition-delay: 0.24s; }
+    .text-wrap > *:nth-child(5) { transition-delay: 0.32s; }
+
+    /* ── HERO ── */
+    .section-hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding-top: 5rem; position: relative; overflow: hidden;
+    }
+    .section-hero::before { display: none; }
+
+    .hero-content {
+      text-align: center; position: relative; z-index: 3;
+      padding: 0 4vw; max-width: 1300px;
+    }
+    .hero-content > * {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    }
+    .hero-content.visible > * { opacity: 1; transform: translateY(0); }
+    .hero-content > *:nth-child(2) { transition-delay: 0.1s; }
+    .hero-content > *:nth-child(3) { transition-delay: 0.2s; }
+    .hero-content > *:nth-child(4) { transition-delay: 0.35s; }
+
+    .hero-eyebrow {
+      font-family: var(--font-body); font-size: 0.65rem; font-weight: 400;
+      letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--silver); margin-bottom: 1.8rem;
+    }
+
+    .hero-display {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 400; text-transform: uppercase;
+      line-height: 1.05; letter-spacing: 0.06em;
+      color: var(--ivory);
+    }
+
+    .hero-sub {
+      font-family: var(--font-body); font-size: 0.88rem; font-weight: 200;
+      letter-spacing: 0.18em; color: var(--ivory-mid);
+      margin-top: 2rem;
+    }
+
+    .btn-pill {
+      display: inline-block;
+      padding: 0.9rem 2.8rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      color: var(--ivory);
+      font-family: var(--font-body); font-size: 0.72rem; font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.4s var(--ease);
+      margin-top: 2.5rem;
+    }
+    .btn-pill:hover {
+      background: var(--ivory); color: var(--black);
+      border-color: var(--ivory);
+    }
+
+    /* ── ABOUT ── */
+    .section-about { position: relative; overflow: hidden; }
+    .section-about::after {
+      content: ''; position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(168,176,184,0.04) 0%, transparent 70%);
+      right: -120px; top: 50%; transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .split-layout {
+      display: flex; gap: 6vw; align-items: flex-start;
+    }
+    .split-left { flex: 0 0 40%; min-width: 0; }
+    .split-left .heading { word-wrap: break-word; overflow-wrap: break-word; }
+    .split-right { flex: 1; }
+
+    .link-arrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-body); font-size: 0.75rem; font-weight: 400;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--silver); text-decoration: none;
+      transition: color 0.3s var(--ease);
+      margin-top: 0.5rem;
+    }
+    .link-arrow span {
+      display: inline-block;
+      transition: transform 0.3s var(--ease);
+    }
+    .link-arrow:hover { color: var(--ivory); }
+    .link-arrow:hover span { transform: translateX(5px); }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3.5rem; text-align: left;
+    }
+
+    .service-card {
+      padding: 2.2rem 1.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.4s var(--ease);
+    }
+    .service-card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      font-size: 1.4rem; color: var(--silver);
+      margin-bottom: 1.2rem; line-height: 1;
+    }
+
+    .service-title {
+      font-family: var(--font-display); font-size: 0.82rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ivory); margin-bottom: 0.6rem;
+    }
+
+    .service-desc {
+      font-family: var(--font-body); font-size: 0.78rem; font-weight: 300;
+      line-height: 1.75; color: var(--ivory-mid);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .project-card {
+      text-decoration: none; color: var(--ivory);
+      transition: transform 0.4s var(--ease);
+      display: block;
+    }
+    .project-card:hover { transform: translateY(-6px); }
+
+    .project-img {
+      aspect-ratio: 16 / 10;
+      border-radius: 14px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      transition: transform 0.5s var(--ease);
+    }
+    .project-card:hover .project-img { transform: scale(1.02); }
+
+    .project-overlay-text {
+      font-family: var(--font-body); font-size: 0.65rem; font-weight: 300;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .project-title {
+      font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.02em;
+      margin-top: 1rem;
+    }
+
+    .project-cat {
+      font-family: var(--font-body); font-size: 0.7rem; font-weight: 300;
+      color: var(--ivory-low); margin-top: 0.3rem;
+    }
+
+    /* ── CLIENTS ── */
+    .section-clients { background: #f2f2f0; }
+
+    .clients-row {
+      display: flex; justify-content: center; align-items: center;
+      gap: 3rem; margin-top: 3rem; flex-wrap: wrap;
+    }
+
+    .client-logo {
+      font-family: var(--font-body); font-size: 0.78rem; font-weight: 300;
+      letter-spacing: 0.12em; color: rgba(0,0,0,0.25);
+      padding: 1.4rem 2.2rem;
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 12px;
+      transition: all 0.3s var(--ease);
+    }
+    .client-logo:hover {
+      border-color: rgba(0,0,0,0.15);
+      color: rgba(0,0,0,0.45);
+    }
+
+    /* ── TEAM ── */
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; margin-top: 3.5rem;
+    }
+
+    .team-member { text-align: center; }
+
+    .team-photo {
+      width: 100%; aspect-ratio: 3 / 4;
+      background: linear-gradient(145deg, rgba(168,176,184,0.08), rgba(255,255,255,0.02));
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.2rem;
+      transition: border-color 0.3s var(--ease);
+    }
+    .team-member:hover .team-photo { border-color: rgba(255,255,255,0.12); }
+
+    .team-name {
+      font-family: var(--font-display); font-size: 0.82rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--ivory);
+    }
+
+    .team-role {
+      font-family: var(--font-body); font-size: 0.7rem; font-weight: 300;
+      color: var(--silver); margin-top: 0.3rem;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      position: relative;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(40px) saturate(1.2);
+      -webkit-backdrop-filter: blur(40px) saturate(1.2);
+      padding: 5rem 3rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer::before {
+      content: ''; position: absolute;
+      top: -80px; left: 0; right: 0; height: 80px;
+      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.5));
+      pointer-events: none;
+    }
+
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .footer-logo { height: 22px; opacity: 0.65; }
+
+    .footer-heading {
+      font-family: var(--font-body); font-size: 0.58rem; font-weight: 500;
+      letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--silver); margin-bottom: 0.8rem;
+    }
+
+    .footer-text {
+      font-family: var(--font-body); font-size: 0.75rem; font-weight: 300;
+      color: var(--ivory-mid); line-height: 1.9;
+    }
+
+    .footer-socials { display: flex; flex-direction: column; gap: 0.3rem; }
+    .footer-social-link {
+      font-family: var(--font-body); font-size: 0.75rem; font-weight: 300;
+      color: var(--ivory-low); text-decoration: none;
+      transition: color 0.3s var(--ease);
+    }
+    .footer-social-link:hover { color: var(--ivory); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1200px; margin: 4rem auto 0;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+      font-family: var(--font-body); font-size: 0.62rem; font-weight: 300;
+      color: var(--ivory-low);
+    }
+
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a {
+      color: var(--ivory-low); text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.3s var(--ease);
+    }
+    .footer-legal a:hover { color: var(--ivory); }
+
+    /* ── GSAP INITIAL STATES ── */
+    .gs-hidden { opacity: 0; transform: translateY(40px); }
+    .gs-hidden-scale { opacity: 0; transform: translateY(50px) scale(0.96); }
+    .gs-hidden-sm { opacity: 0; transform: translateY(20px); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-left, .nav-right { display: none; }
+      .nav-hamburger { display: block; }
+      .nav-mobile-menu { display: flex; }
+      #nav { padding: 1rem 1.5rem; }
+      #nav.scrolled { padding: 0.7rem 1.5rem; }
+      .nav-logo-img { height: 20px; }
+      .nav-center { flex: 1; justify-content: center; }
+
+      .section-inner { padding: 5rem 1.5rem; }
+
+      .hero-display { font-size: clamp(2.4rem, 12vw, 4.5rem); }
+      .hero-sub { font-size: 0.78rem; letter-spacing: 0.1em; }
+
+      .split-layout { flex-direction: column; gap: 2.5rem; }
+      .split-left { flex: none; }
+
+      .heading { font-size: clamp(1.7rem, 7vw, 2.8rem); }
+
+      .services-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .projects-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+
+      .clients-row { gap: 1.5rem; }
+      .client-logo { padding: 1rem 1.5rem; font-size: 0.7rem; }
+
+      .footer-inner { flex-direction: column; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .footer { padding: 4rem 1.5rem 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-display { font-size: clamp(2rem, 14vw, 3.5rem); }
+      .section-inner { padding: 4rem 1.2rem; }
+      .team-grid { grid-template-columns: 1fr; }
+      .btn-pill { padding: 0.8rem 2rem; font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-brand" id="loaderBrand">
+        <span class="fold-letter">w</span><span class="fold-letter">e</span><span class="fold-letter" style="margin-left:0.35em">R</span><span class="fold-letter">2</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEAMS -->
+  <div id="beams"></div>
+
+  <!-- NAVIGATION -->
+  <nav id="nav">
+    <div class="nav-left">
+      <a href="#" class="nav-social" aria-label="Instagram">IG</a>
+      <a href="#" class="nav-social" aria-label="LinkedIn">LI</a>
+      <a href="#" class="nav-social" aria-label="Facebook">FB</a>
+    </div>
+    <div class="nav-center">
+      <a href="#hero" class="nav-logo">
+        <img src="logo_wer2-02-02.png" alt="we R2" class="nav-logo-img">
+      </a>
+    </div>
+    <div class="nav-right">
+      <a href="#about" class="nav-pill">About</a>
+      <a href="#services" class="nav-pill">Services</a>
+      <a href="#projects" class="nav-pill">Projects</a>
+      <a href="#contact" class="nav-pill">Contact</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="nav-mobile-menu" id="navMobileMenu">
+    <a href="#about" class="nav-mobile-link">About</a>
+    <a href="#services" class="nav-mobile-link">Services</a>
+    <a href="#projects" class="nav-mobile-link">Projects</a>
+    <a href="#contact" class="nav-mobile-link">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" class="section section-hero">
+    <div class="hero-content" id="heroContent">
+      <p class="hero-eyebrow">Creative Marketing Agency</p>
+      <h1 class="hero-display">WE FIND<br>THE COMMON<br>GROUND</h1>
+      <p class="hero-sub">Strategy &middot; Creativity &middot; Connection</p>
+      <a href="#contact" class="btn-pill">Let's Begin</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section-about">
+    <div class="section-inner split-layout text-wrap">
+      <div class="split-left">
+        <span class="section-label">About</span>
+        <h2 class="heading">FROM IDEAS<br>TO IMPACT</h2>
+      </div>
+      <div class="split-right">
+        <p class="body-text">We are two minds, one vision. A boutique creative agency built on the belief that great marketing starts with genuine human connection.</p>
+        <p class="body-text">With over a decade of experience in brand strategy, digital storytelling, and creative campaigns, we transform ideas into impact — one authentic story at a time.</p>
+        <a href="#" class="link-arrow">Read More <span>&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="section-inner section-centered">
+      <span class="section-label">Services</span>
+      <h2 class="heading">FROM STORY<br>TO STRATEGY</h2>
+      <div class="services-grid">
+        <div class="service-card gs-hidden">
+          <div class="service-icon">&#9671;</div>
+          <h3 class="service-title">Brand Development</h3>
+          <p class="service-desc">Shaping brand identities that speak with purpose and resonate with audiences.</p>
+        </div>
+        <div class="service-card gs-hidden">
+          <div class="service-icon">&#9672;</div>
+          <h3 class="service-title">Communication Strategy</h3>
+          <p class="service-desc">Turning vision into voice, and message into meaning that moves people.</p>
+        </div>
+        <div class="service-card gs-hidden">
+          <div class="service-icon">&#9635;</div>
+          <h3 class="service-title">Public Relations</h3>
+          <p class="service-desc">Building trust through authentic, thoughtful media presence.</p>
+        </div>
+        <div class="service-card gs-hidden">
+          <div class="service-icon">&#9673;</div>
+          <h3 class="service-title">Social Media</h3>
+          <p class="service-desc">Creating connection through consistent, human storytelling.</p>
+        </div>
+        <div class="service-card gs-hidden">
+          <div class="service-icon">&#9651;</div>
+          <h3 class="service-title">Community &amp; Events</h3>
+          <p class="service-desc">Weaving people, ideas, and opportunities together.</p>
+        </div>
+        <div class="service-card gs-hidden">
+          <div class="service-icon">&#9678;</div>
+          <h3 class="service-title">Content &amp; Education</h3>
+          <p class="service-desc">Sharing knowledge to grow, empower, and inspire communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="section-inner section-centered">
+      <span class="section-label">Projects</span>
+      <h2 class="heading">FROM INSIGHT<br>TO IMPACT</h2>
+      <div class="projects-grid">
+        <a href="#" class="project-card gs-hidden-scale">
+          <div class="project-img" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+            <span class="project-overlay-text">Brand Campaign</span>
+          </div>
+          <h3 class="project-title">Project Alpha</h3>
+          <p class="project-cat">Brand Development &middot; Strategy</p>
+        </a>
+        <a href="#" class="project-card gs-hidden-scale">
+          <div class="project-img" style="background: linear-gradient(135deg, #2d1b36, #1a1a2e);">
+            <span class="project-overlay-text">Digital Strategy</span>
+          </div>
+          <h3 class="project-title">Project Beta</h3>
+          <p class="project-cat">Social Media &middot; Content</p>
+        </a>
+        <a href="#" class="project-card gs-hidden-scale">
+          <div class="project-img" style="background: linear-gradient(135deg, #1b2d36, #0a1a2e);">
+            <span class="project-overlay-text">PR Campaign</span>
+          </div>
+          <h3 class="project-title">Project Gamma</h3>
+          <p class="project-cat">Public Relations &middot; Events</p>
+        </a>
+        <a href="#" class="project-card gs-hidden-scale">
+          <div class="project-img" style="background: linear-gradient(135deg, #2e1a1a, #1a1a2e);">
+            <span class="project-overlay-text">Full Rebrand</span>
+          </div>
+          <h3 class="project-title">Project Delta</h3>
+          <p class="project-cat">Brand Development &middot; Design</p>
+        </a>
+      </div>
+      <a href="#" class="btn-pill" style="margin-top: 3rem;">Full Portfolio</a>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clients" class="section section-clients">
+    <div class="section-inner section-centered">
+      <span class="section-label section-label-dark">Among Our Clients</span>
+      <h2 class="heading heading-dark">PARTNERS<br>IN STRATEGY</h2>
+      <div class="clients-row">
+        <div class="client-logo gs-hidden-sm">Client 1</div>
+        <div class="client-logo gs-hidden-sm">Client 2</div>
+        <div class="client-logo gs-hidden-sm">Client 3</div>
+        <div class="client-logo gs-hidden-sm">Client 4</div>
+        <div class="client-logo gs-hidden-sm">Client 5</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="section">
+    <div class="section-inner section-centered">
+      <span class="section-label">Our Team</span>
+      <h2 class="heading">THE MINDS<br>BEHIND THE MAGIC</h2>
+      <div class="team-grid">
+        <div class="team-member gs-hidden">
+          <div class="team-photo"></div>
+          <h3 class="team-name">Name One</h3>
+          <p class="team-role">Vision Architect</p>
+        </div>
+        <div class="team-member gs-hidden">
+          <div class="team-photo"></div>
+          <h3 class="team-name">Name Two</h3>
+          <p class="team-role">Creative Strategist</p>
+        </div>
+        <div class="team-member gs-hidden">
+          <div class="team-photo"></div>
+          <h3 class="team-name">Name Three</h3>
+          <p class="team-role">Digital Storyteller</p>
+        </div>
+        <div class="team-member gs-hidden">
+          <div class="team-photo"></div>
+          <h3 class="team-name">Name Four</h3>
+          <p class="team-role">Relationship Alchemist</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <img src="logo_wer2-02-02.png" alt="we R2" class="footer-logo">
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact</h4>
+        <p class="footer-text">hello@wearetwo.ro</p>
+        <p class="footer-text">+40 700 000 000</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Location</h4>
+        <p class="footer-text">Bucharest, Romania</p>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-heading">Follow</h4>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link">Instagram</a>
+          <a href="#" class="footer-social-link">LinkedIn</a>
+          <a href="#" class="footer-social-link">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 we are two. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+  /* ── THREE.JS BEAM SHADER ── */
+  (function() {
+    var container = document.getElementById('beams');
+    if (!container || typeof THREE === 'undefined') return;
+
+    var renderer = new THREE.WebGLRenderer({ alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    var camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    var scene = new THREE.Scene();
+    var dpr = renderer.getPixelRatio();
+
+    var uniforms = {
+      iResolution: { value: new THREE.Vector3(window.innerWidth * dpr, window.innerHeight * dpr, 1) },
+      iMouse: { value: new THREE.Vector2(window.innerWidth * 0.5 * dpr, window.innerHeight * 0.5 * dpr) },
+      iTime: { value: 0.0 },
+      uAngle: { value: 0.52 },
+      uNoise: { value: 0.22 },
+      uBlindCount: { value: Math.min(12, Math.floor(window.innerWidth / 50)) },
+      uSpotlightRadius: { value: 0.55 },
+      uSpotlightSoftness: { value: 1.2 },
+      uSpotlightOpacity: { value: 0.9 },
+      uOpacity: { value: 1.0 },
+      uColor0: { value: new THREE.Vector3(0.42, 0.45, 0.50) },
+      uColor1: { value: new THREE.Vector3(0.20, 0.22, 0.26) },
+      uColor2: { value: new THREE.Vector3(0.32, 0.35, 0.40) },
+      uColor3: { value: new THREE.Vector3(0.10, 0.11, 0.14) }
+    };
+
+    var vertSrc = [
+      'varying vec2 vUv;',
+      'void main() {',
+      '  vUv = uv;',
+      '  gl_Position = vec4(position, 1.0);',
+      '}'
+    ].join('\n');
+
+    var fragSrc = [
+      'precision mediump float;',
+      'uniform vec3 iResolution;',
+      'uniform vec2 iMouse;',
+      'uniform float iTime;',
+      'uniform float uAngle;',
+      'uniform float uNoise;',
+      'uniform float uBlindCount;',
+      'uniform float uSpotlightRadius;',
+      'uniform float uSpotlightSoftness;',
+      'uniform float uSpotlightOpacity;',
+      'uniform float uOpacity;',
+      'uniform vec3 uColor0;',
+      'uniform vec3 uColor1;',
+      'uniform vec3 uColor2;',
+      'uniform vec3 uColor3;',
+      'varying vec2 vUv;',
+      '',
+      'float rand(vec2 co) {',
+      '  return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);',
+      '}',
+      '',
+      'void main() {',
+      '  vec2 uv = vUv;',
+      '  float aspect = iResolution.x / iResolution.y;',
+      '',
+      '  float ca = cos(uAngle);',
+      '  float sa = sin(uAngle);',
+      '  vec2 center = vec2(0.5);',
+      '  vec2 p = uv - center;',
+      '  p.x *= aspect;',
+      '  p = mat2(ca, -sa, sa, ca) * p;',
+      '  p.x /= aspect;',
+      '  p += center;',
+      '',
+      '  float t = clamp(p.y, 0.0, 1.0);',
+      '  float scaled = t * 3.0;',
+      '  float seg = floor(min(scaled, 2.0));',
+      '  float f = fract(scaled);',
+      '  f = f * f * (3.0 - 2.0 * f);',
+      '',
+      '  vec3 gc;',
+      '  if (seg < 1.0) gc = mix(uColor0, uColor1, f);',
+      '  else if (seg < 2.0) gc = mix(uColor1, uColor2, f);',
+      '  else gc = mix(uColor2, uColor3, f);',
+      '',
+      '  vec2 mn = iMouse / iResolution.xy;',
+      '  float d = length((uv - mn) * vec2(aspect, 1.0));',
+      '  float spot = 1.0 - smoothstep(0.0, uSpotlightRadius, d);',
+      '  spot = pow(spot, uSpotlightSoftness) * uSpotlightOpacity;',
+      '',
+      '  float stripe = sin(p.x * uBlindCount * 3.14159265) * 0.5 + 0.5;',
+      '  stripe = pow(stripe, 3.0);',
+      '',
+      '  vec3 color = gc * (0.55 + stripe * 0.45) + spot * vec3(0.22, 0.24, 0.28);',
+      '  color += (rand(gl_FragCoord.xy * 0.01 + iTime) - 0.5) * uNoise;',
+      '  color *= uOpacity;',
+      '',
+      '  gl_FragColor = vec4(max(color, vec3(0.0)), 1.0);',
+      '}'
+    ].join('\n');
+
+    var material = new THREE.ShaderMaterial({
+      uniforms: uniforms,
+      vertexShader: vertSrc,
+      fragmentShader: fragSrc,
+      transparent: true
+    });
+
+    var geometry = new THREE.PlaneGeometry(2, 2);
+    scene.add(new THREE.Mesh(geometry, material));
+
+    var mouseX = window.innerWidth * 0.5;
+    var mouseY = window.innerHeight * 0.5;
+    var dampX = mouseX, dampY = mouseY;
+
+    document.addEventListener('mousemove', function(e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    var targetOpacity = 1.0, currentOpacity = 1.0;
+    window.beamsDim = function(dimmed) {
+      targetOpacity = dimmed ? 0.0 : 1.0;
+    };
+
+    var startTime = performance.now();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      uniforms.iTime.value = (performance.now() - startTime) * 0.001;
+
+      dampX += (mouseX - dampX) * 0.08;
+      dampY += (mouseY - dampY) * 0.08;
+      uniforms.iMouse.value.set(dampX * dpr, (window.innerHeight - dampY) * dpr);
+
+      currentOpacity += (targetOpacity - currentOpacity) * 0.03;
+      uniforms.uOpacity.value = currentOpacity;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', function() {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      var newDpr = renderer.getPixelRatio();
+      uniforms.iResolution.value.set(window.innerWidth * newDpr, window.innerHeight * newDpr, 1);
+      uniforms.uBlindCount.value = Math.min(12, Math.floor(window.innerWidth / 50));
+    });
+  })();
+  </script>
+
+  <script>
+  /* ── GSAP APP ── */
+  (function() {
+    gsap.registerPlugin(ScrollTrigger);
+
+    var loader = document.getElementById('loader');
+    var nav = document.getElementById('nav');
+    var heroContent = document.getElementById('heroContent');
+    var hamburger = document.getElementById('navHamburger');
+    var mobileMenu = document.getElementById('navMobileMenu');
+
+    /* Loader */
+    setTimeout(function() {
+      loader.classList.add('done');
+      setTimeout(function() {
+        requestAnimationFrame(function() {
+          heroContent.classList.add('visible');
+        });
+      }, 300);
+    }, 1400);
+
+    /* Hero fadeout on scroll */
+    gsap.to(heroContent, {
+      opacity: 0,
+      y: -60,
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: '40% top',
+        scrub: 1.8
+      }
+    });
+
+    /* Text reveal helper */
+    function setupTextReveal(sectionSel) {
+      var el = document.querySelector(sectionSel);
+      if (!el) return;
+      var tw = el.querySelector('.text-wrap');
+      if (!tw) tw = el.querySelector('.section-inner');
+      if (!tw) return;
+      tw.classList.add('text-wrap');
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 80%',
+        end: 'bottom 10%',
+        onEnter: function() { tw.classList.add('visible'); },
+        onLeave: function() { tw.classList.remove('visible'); },
+        onEnterBack: function() { tw.classList.add('visible'); },
+        onLeaveBack: function() { tw.classList.remove('visible'); }
+      });
+    }
+
+    setupTextReveal('#about');
+
+    /* Services stagger */
+    gsap.to('.service-card', {
+      opacity: 1,
+      y: 0,
+      stagger: 0.1,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#services .services-grid',
+        start: 'top 85%'
+      }
+    });
+
+    /* Projects stagger */
+    gsap.to('.project-card', {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      stagger: 0.12,
+      duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#projects .projects-grid',
+        start: 'top 85%'
+      }
+    });
+
+    /* Clients stagger */
+    gsap.to('.client-logo', {
+      opacity: 1,
+      y: 0,
+      stagger: 0.08,
+      duration: 0.6,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#clients .clients-row',
+        start: 'top 85%'
+      }
+    });
+
+    /* Team stagger */
+    gsap.to('.team-member', {
+      opacity: 1,
+      y: 0,
+      stagger: 0.1,
+      duration: 0.7,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#team .team-grid',
+        start: 'top 85%'
+      }
+    });
+
+    /* Footer reveal */
+    gsap.from('.footer-inner > *', {
+      opacity: 0,
+      y: 20,
+      stagger: 0.08,
+      duration: 0.6,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.footer',
+        start: 'top 85%'
+      }
+    });
+
+    /* Nav scroll state */
+    ScrollTrigger.create({
+      start: 1,
+      end: 'max',
+      onUpdate: function() {
+        nav.classList.toggle('scrolled', window.scrollY > 80);
+        if (window.beamsDim) window.beamsDim(window.scrollY > window.innerHeight * 0.5);
+      }
+    });
+
+    /* Smooth scroll for nav pills */
+    function scrollToSection(href) {
+      var target = document.querySelector(href);
+      if (target) {
+        var offset = 80;
+        var top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    }
+
+    document.querySelectorAll('.nav-pill').forEach(function(pill) {
+      pill.addEventListener('click', function(e) {
+        e.preventDefault();
+        scrollToSection(pill.getAttribute('href'));
+      });
+    });
+
+    /* Mobile menu */
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.nav-mobile-link').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function() {
+          scrollToSection(link.getAttribute('href'));
+        }, 100);
+      });
+    });
+
+    /* Active nav pill on scroll */
+    var sectionIds = ['hero', 'about', 'services', 'projects', 'contact'];
+    var pills = document.querySelectorAll('.nav-pill');
+
+    function updateActivePill() {
+      var scrollPos = window.scrollY + 200;
+      sectionIds.forEach(function(id) {
+        var section = document.getElementById(id);
+        if (section) {
+          var top = section.offsetTop;
+          var bottom = top + section.offsetHeight;
+          if (scrollPos >= top && scrollPos < bottom) {
+            pills.forEach(function(p) { p.classList.remove('active'); });
+            var match = document.querySelector('.nav-pill[href="#' + id + '"]');
+            if (match) match.classList.add('active');
+          }
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActivePill, { passive: true });
+
+    /* Section heading reveals with GSAP */
+    var headingsToReveal = document.querySelectorAll('#services .section-inner, #projects .section-inner, #team .section-inner');
+    headingsToReveal.forEach(function(inner) {
+      var label = inner.querySelector('.section-label');
+      var heading = inner.querySelector('.heading');
+      if (label && heading) {
+        gsap.from([label, heading], {
+          opacity: 0,
+          y: 30,
+          stagger: 0.1,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: inner,
+            start: 'top 80%'
+          }
+        });
+      }
+    });
+
+    /* Clients section heading */
+    var clientsInner = document.querySelector('#clients .section-inner');
+    if (clientsInner) {
+      var cLabel = clientsInner.querySelector('.section-label');
+      var cHeading = clientsInner.querySelector('.heading');
+      if (cLabel && cHeading) {
+        gsap.from([cLabel, cHeading], {
+          opacity: 0,
+          y: 25,
+          stagger: 0.1,
+          duration: 0.7,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: clientsInner,
+            start: 'top 80%'
+          }
+        });
+      }
+    }
+
+  })();
+  </script>
+
+</body>
+</html>
